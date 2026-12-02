@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RimRat"
         mc:Ignorable="d"
-        Title="RimRat" Height="450" Width="800">
-    <Grid Background="White">
+        Title="RimRat" Height="450" Width="800" WindowStyle="ToolWindow">
+  <Grid Background="White">
 
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="auto"/>
@@ -15,10 +15,11 @@
     </Grid.ColumnDefinitions>
 
     <Grid.RowDefinitions>
-      <RowDefinition Height="20" />
+      <RowDefinition Height="auto" />
       <RowDefinition/>
     </Grid.RowDefinitions>
 
+    
     <StackPanel Grid.ColumnSpan="3" Background="DarkGray" Orientation="Horizontal">
       <Menu Background="DarkGray">
         <MenuItem Header="_Edit">
@@ -26,22 +27,19 @@
           <MenuItem Command="ApplicationCommands.Cut"/>
           <MenuItem Command="ApplicationCommands.Paste"/>
         </MenuItem>
-        <MenuItem Header="Rat"/>
       </Menu>
-      <TextBox Name="textBox1" TextWrapping="Wrap"
-         Margin="2" Background="Beige">
-        How does this work
-      </TextBox>
     </StackPanel>
+    <Button Width="20" Height="20" Grid.Column="2" BorderThickness="0" Background="DarkGray">
+      <Image Opacity ="1" Source="C:\Users\User\Desktop\RimRat\RimRat\Resources\cog.png"/>
+    </Button>
 
     <Expander Grid.Column="2"
               ExpandDirection="Left"
               Background="Gray"
               Grid.Row="1"
               BorderBrush="Gray"
-               >
-      <StackPanel Background="Gray" Width="100">
-      </StackPanel>
+              x:Name="PropertyExpander">
+      <ContentControl Width="auto" Content="{Binding ActiveProperties}"/>
     </Expander>
 
     <Expander Grid.Column="0"
@@ -54,7 +52,7 @@
       </StackPanel>
     </Expander>
 
-    <Frame Grid.Column="1" Grid.Row="1" x:Name="Module"></Frame>
+    <ContentControl Grid.Column="1" Grid.Row="1" x:Name="Module" Content="{Binding ActiveModule}"></ContentControl>
 
 
   </Grid>

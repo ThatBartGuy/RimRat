@@ -7,6 +7,8 @@ namespace RimRat
 {
   public interface IRatModule
   {
-    abstract void Rat();
+    abstract string ratName { get; }
+    abstract object ratProperties { get; }
+    abstract object ratModule { get; }
   }
 }

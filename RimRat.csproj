@@ -8,4 +8,12 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Resources\cog.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\cog.png" />
+  </ItemGroup>
+
 </Project>

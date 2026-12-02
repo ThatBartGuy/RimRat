@@ -23,6 +23,7 @@ namespace RimRat
     public MainWindow()
     {
       InitializeComponent();
+      DataContext = new MainWindowViewModel();
       LoadModules();
 
     }
@@ -45,21 +46,25 @@ namespace RimRat
           if (folder != null)
           {
             Assembly ass = Assembly.LoadFrom(folder.First());
-            
+
+            var assName = ass.GetName().Name;
+            var dictUri = new Uri($"/{assName};component/Dictionary.xaml", UriKind.Relative);
+            Application.Current.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = dictUri });
+
             var assTypes = ass.GetTypes();
             foreach (var type in assTypes)
             {
               if (type.GetInterface(nameof(IRatModule)) != null)
               {
-                bool created = false;
+                var currentInstance = (Activator.CreateInstance(type) as IRatModule);
                 Button butt = new Button();
-                butt.Content = type.ToString();
+                butt.Content = currentInstance?.ratName;
                 butt.Click += (sender, e) =>
                 {
-                  if (!created)
+                  if (DataContext is MainWindowViewModel viewModel && currentInstance != null)
                   {
-                    Module.Navigate(Activator.CreateInstance(type));
-                    created = true;
+                    viewModel.ActiveModule = currentInstance.ratModule;
+                    viewModel.ActiveProperties = currentInstance.ratProperties;
                   }
                 };
                 ModulePanel.Children.Add(butt);
